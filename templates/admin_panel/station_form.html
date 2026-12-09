@@ -1,0 +1,25 @@
+{% extends 'base_sidebar.html' %}
+{% block title %}{{ action }} Station{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div><h1>{{ action }} Police Station</h1><p>Fill in station details below</p></div>
+  <a href="{% url 'stations_list' %}" class="btn btn-secondary"><i class="fa fa-arrow-left"></i> Back</a>
+</div>
+<div class="card" style="max-width:680px;">
+  <form method="post">
+    {% csrf_token %}
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div class="form-group"><label class="form-label">State</label>{{ form.station_state }}</div>
+      <div class="form-group"><label class="form-label">City</label>{{ form.station_city }}</div>
+    </div>
+    <div class="form-group"><label class="form-label">Station Name</label>{{ form.station_name }}</div>
+    <div class="form-group"><label class="form-label">Locality</label>{{ form.station_locality }}</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div class="form-group"><label class="form-label">Area Code</label>{{ form.station_areacode }}</div>
+      <div class="form-group"><label class="form-label">Contact</label>{{ form.station_contact }}</div>
+    </div>
+    {% for field in form %}{% if field.errors %}<p style="color:var(--accent-red);font-size:12px;">{{ field.errors }}</p>{% endif %}{% endfor %}
+    <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> {{ action }} Station</button>
+  </form>
+</div>
+{% endblock %}

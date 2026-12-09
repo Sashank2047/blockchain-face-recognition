@@ -1,0 +1,36 @@
+{% extends 'base_sidebar.html' %}
+{% block title %}Police Stations{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div><h1>Police Stations</h1><p>Manage all registered stations</p></div>
+  <a href="{% url 'station_add' %}" class="btn btn-primary"><i class="fa fa-plus"></i> Add Station</a>
+</div>
+<div class="card">
+  <div class="table-wrapper">
+    <table>
+      <thead><tr><th>#</th><th>Station Name</th><th>City</th><th>State</th><th>Locality</th><th>Area Code</th><th>Contact</th><th>Actions</th></tr></thead>
+      <tbody>
+        {% for s in stations %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td><strong>{{ s.station_name }}</strong></td>
+          <td>{{ s.station_city }}</td>
+          <td>{{ s.station_state }}</td>
+          <td>{{ s.station_locality }}</td>
+          <td>{{ s.station_areacode }}</td>
+          <td>{{ s.station_contact }}</td>
+          <td>
+            <div class="d-flex gap-2">
+              <a href="{% url 'station_edit' s.pk %}" class="btn btn-secondary btn-sm btn-icon" title="Edit"><i class="fa fa-pen"></i></a>
+              <a href="{% url 'station_delete' s.pk %}" class="btn btn-danger btn-sm btn-icon" title="Delete"><i class="fa fa-trash"></i></a>
+            </div>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="8" class="text-muted" style="text-align:center;padding:32px;">No stations added yet. <a href="{% url 'station_add' %}">Add one</a></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

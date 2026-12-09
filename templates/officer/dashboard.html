@@ -1,0 +1,43 @@
+{% extends 'base_sidebar.html' %}
+{% block title %}Officer Dashboard{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>Welcome, {{ officer.officer_name }} 👋</h1>
+    <p>Badge: <code>{{ officer.officer_badgeno }}</code> &nbsp;|&nbsp; {{ officer.officer_station.station_name }}</p>
+  </div>
+  <a href="{% url 'criminal_search' %}" class="btn btn-primary"><i class="fa fa-magnifying-glass"></i> New Search</a>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-icon red"><i class="fa fa-handcuffs"></i></div>
+    <div><div class="stat-value">{{ total_criminals }}</div><div class="stat-label">Total Criminals in DB</div></div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon blue"><i class="fa fa-magnifying-glass"></i></div>
+    <div><div class="stat-value">{{ my_searches }}</div><div class="stat-label">My Searches</div></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="section-title">My Recent Searches</div>
+  <div class="table-wrapper">
+    <table>
+      <thead><tr><th>#</th><th>Date & Time</th><th>Results</th><th>Match Found</th></tr></thead>
+      <tbody>
+        {% for s in recent_searches %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>{{ s.searched_at|date:"d M Y, H:i" }}</td>
+          <td>{{ s.result_count }}</td>
+          <td><span class="badge {% if s.match_found %}badge-green{% else %}badge-gray{% endif %}">{% if s.match_found %}Yes{% else %}No{% endif %}</span></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" class="text-muted" style="text-align:center;padding:24px;">No searches performed yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

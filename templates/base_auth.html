@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block page %}
+<div class="messages-container" style="position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:999;min-width:340px;">
+  {% for msg in messages %}
+    <div class="alert alert-{{ msg.tags }}"><i class="fa fa-circle-info"></i> {{ msg }}</div>
+  {% endfor %}
+</div>
+{% block content %}{% endblock %}
+{% endblock %}

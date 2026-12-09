@@ -1,0 +1,46 @@
+{% extends 'base_sidebar.html' %}
+{% block title %}{{ criminal.criminal_name }} — Criminal Record{% endblock %}
+{% block content %}
+<div class="page-header">
+  <div><h1>Criminal Record</h1></div>
+  <a href="{% url 'criminal_search' %}" class="btn btn-secondary"><i class="fa fa-arrow-left"></i> Back to Search</a>
+</div>
+<div style="display:grid;grid-template-columns:260px 1fr;gap:24px;">
+  <div class="card" style="text-align:center;">
+    <img src="{{ criminal.criminal_profile.url }}" alt="{{ criminal.criminal_name }}"
+         style="width:100%;border-radius:10px;object-fit:cover;max-height:280px;">
+    <h2 style="font-size:18px;margin-top:16px;">{{ criminal.criminal_name }}</h2>
+    <span class="badge badge-red" style="margin-top:8px;font-size:12px;">{{ criminal.crime_type }}</span>
+    <div style="margin-top:16px;">
+      <span class="blk-badge {% if criminal.blockchain_status == 'stored' %}blk-stored{% else %}blk-simulated{% endif %}">
+        <i class="fa fa-link"></i> Blockchain: {{ criminal.blockchain_status }}
+      </span>
+    </div>
+  </div>
+  <div>
+    <div class="card" style="margin-bottom:20px;">
+      <div class="section-title">Personal Details</div>
+      <table style="width:100%;font-size:13px;">
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:10px;color:var(--text-muted);width:140px;">Aadhar</td><td><code>{{ criminal.criminal_aadhar }}</code></td></tr>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:10px;color:var(--text-muted);">Email</td><td>{{ criminal.criminal_email|default:"—" }}</td></tr>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:10px;color:var(--text-muted);">Contact</td><td>{{ criminal.criminal_contact|default:"—" }}</td></tr>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:10px;color:var(--text-muted);">City</td><td>{{ criminal.criminal_city }}</td></tr>
+        <tr><td style="padding:10px;color:var(--text-muted);">State</td><td>{{ criminal.criminal_state|default:"—" }}</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="section-title">Crime Details</div>
+      <table style="width:100%;font-size:13px;">
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:10px;color:var(--text-muted);width:140px;">Crime Type</td><td><span class="badge badge-red">{{ criminal.crime_type }}</span></td></tr>
+        <tr style="border-bottom:1px solid var(--border);"><td style="padding:10px;color:var(--text-muted);">Crime Date</td><td>{{ criminal.crime_date|date:"d M Y" }}</td></tr>
+        <tr><td style="padding:10px;color:var(--text-muted);">Description</td><td>{{ criminal.crime_description }}</td></tr>
+      </table>
+      <div style="margin-top:16px;padding:12px;background:rgba(0,212,255,0.04);border-radius:8px;border:1px solid rgba(0,212,255,0.12);">
+        <div style="font-size:11px;color:var(--text-muted);font-family:monospace;word-break:break-all;">
+          <strong style="color:var(--accent);">Blockchain Hash (Aadhar):</strong><br>{{ criminal.aadhar_blk|default:"Not recorded" }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
